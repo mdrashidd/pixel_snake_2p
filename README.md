@@ -18,7 +18,7 @@ and performance optimization using Flutter.
 Get the latest release of <strong>Pixel Snake 2P</strong> here:
 </p>
 <p>
-<a href="https://github.com/mdrashidd/pixel_snake_2p/releases/download/v1.0.0/PixelSnake2P_v1.0.0.apk" 
+<a href="[https://github.com/mdrashidd/pixel_snake_2p/releases/download/v1.0.0/PixelSnake2P_v1.0.0.apk](https://release-assets.githubusercontent.com/github-production-release-asset/1118255741/05610c83-c90a-4de2-a509-459c4c485592?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-01-26T17%3A32%3A37Z&rscd=attachment%3B+filename%3DPixel_Snake_2P.apk&rsct=application%2Fvnd.android.package-archive&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-01-26T16%3A32%3A08Z&ske=2026-01-26T17%3A32%3A37Z&sks=b&skv=2018-11-09&sig=p2AifQBwusIWByXjTIslxBjJEGUsPboTO8HndCXL%2F4M%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2OTQ0NjkyOCwibmJmIjoxNzY5NDQ1MTI4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.L3rbMqkQaKBV1iShFpMW1XM_iSzzi1EGSaP_FpvS_rY&response-content-disposition=attachment%3B%20filename%3DPixel_Snake_2P.apk&response-content-type=application%2Fvnd.android.package-archive)" 
    download 
    style="padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
    Download APK
