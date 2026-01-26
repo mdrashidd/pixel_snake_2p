@@ -80,7 +80,7 @@ class _HomePageState extends State<HomePage> {
                         return Container(
                           width: smallSqSide / 2,
                          // color: Colors.blueGrey,
-                          child: Buttons(player: p1, changeBackGroundColor:changeBackGroundColor,),
+                          child: Buttons(player: p1,),
                         );
                       },
                     ),
@@ -100,7 +100,9 @@ class _HomePageState extends State<HomePage> {
           LayoutBuilder(
             builder: (context, constrains) {
               return Container(
+                
                 decoration: BoxDecoration(
+                  image: DecorationImage(image: AssetImage('assets/images/grass.png'), fit: BoxFit.contain,),
                   color: backgroundColor,
                   borderRadius: BorderRadius.circular(0),
                   border: Border.all(
@@ -118,7 +120,7 @@ class _HomePageState extends State<HomePage> {
               ),
                 height: sqSide,
                 child:
-                GridBuilder(player1: p1, player2: p2 ,key: gridBuilderKey),
+                GridBuilder(player1: p1, player2: p2 ,key: gridBuilderKey, changeBackGroundColor:changeBackGroundColor,),
               );
             },
           ),
@@ -137,7 +139,7 @@ class _HomePageState extends State<HomePage> {
                         return Container(
                           width: smallSqSide / 2,
                          // color: Colors.brown,
-                          child: Buttons(player: p2, changeBackGroundColor: changeBackGroundColor,),
+                          child: Buttons(player: p2,),
                         );
                       },
                     ),

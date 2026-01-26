@@ -2,16 +2,18 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../keys.dart';
 import '../states/player.dart';
+import 'grid_builder.dart';
 
-class GameState{
-  static int turn=2;
+class GameState {
+  static int turn = 2;
 }
-
 
 class Buttons extends StatefulWidget {
   final Player player;
-  final VoidCallback changeBackGroundColor;
-  const Buttons({required this.changeBackGroundColor,required this.player,super.key});
+  const Buttons({
+    required this.player,
+    super.key,
+  });
 
   @override
   State<Buttons> createState() => _ButtonsState();
@@ -19,121 +21,56 @@ class Buttons extends StatefulWidget {
 
 class _ButtonsState extends State<Buttons> {
 
-  void changeTurn(){
-    print("Inside Change Turn");
-    if(widget.player.steps==0){
-      print("Turn before "+GameState.turn.toString());
-      GameState.turn= GameState.turn==1?2:1;
-      widget.changeBackGroundColor();
-      print("Turn after "+GameState.turn.toString());
-    }
-  }
-  void changeColor(int point){
-    print("Inside Change Color");
-    gridBuilderKey.currentState?.changeColor(point, widget.player.playerNo);
-  }
-  void increasePower(){
-   bool? power = gridBuilderKey.currentState?.increasePower(widget.player.point);
-   if(power??false){
-     if(widget.player.playerNo==1)
-     powerKey1.currentState?.increasePower();
-     else
-       powerKey2.currentState?.increasePower();
-   }
-  }
+  // void changeColor(int point) {
+  //   gridBuilderKey.currentState?.changeColor(point, widget.player.playerNo);
+  // }
 
-  void decreasePower(){
-    widget.player.powers>1 && widget.player.playerNo==1 ? powerKey1.currentState?.decreasePower() : powerKey2.currentState?.decreasePower();
-  }
+  // void decreaseSteps() {
+  //   if (widget.player.steps <= 0) return;
+  //
+  //   final wasLastStep = widget.player.steps==1;
+  //
+  //   if (widget.player.playerNo == 1) {
+  //     stepKey1.currentState?.decreaseSteps();
+  //   } else {
+  //     stepKey2.currentState?.decreaseSteps();
+  //   }
 
-  void up(){
-   // print("Insite UP");
-    if(widget.player.point>=0 && widget.player.point<=11) return;
-   // print("Player No and turn "+widget.player.playerNo.toString() +" "+ widget.player.turn.toString());
-    if(GameState.turn!=widget.player.playerNo || widget.player.steps==0) return;
+    // if(wasLastStep){
+    //   GameState.turn= GameState.turn==1 ? 2 : 1;
+    //   widget.changeBackGroundColor();
+    // }
+  //}
 
-    setState(() {
-  //    print("Inside UP setState");
-      widget.player.point-=12;
-      widget.player.stack.push(widget.player.point);
-      increasePower();
-      decreaseSteps();
-      changeColor(widget.player.point);
-      changeTurn();
-    });
-  }
-
-  void down(){
-    print("Inside Down");
-    if(widget.player.point>=132 && widget.player.point<=143) return;
-    if(GameState.turn!=widget.player.playerNo || widget.player.steps==0 ) return;
-    setState(() {
-      print("Inside UP setState");
-      widget.player.point+=12;
-      widget.player.stack.push(widget.player.point);
-      increasePower();
-      decreaseSteps();
-      changeColor(widget.player.point);
-      changeTurn();
-    });
-  }
-
-  void left(){
-    print("Insite UP");
-    if([0,12,24,36,48,60,72,84,96,108,120,132].contains(widget.player.point)) return;
-    if(GameState.turn!=widget.player.playerNo || widget.player.steps==0 ) return;
-
-    setState(() {
-      print("Inside UP setState");
-      widget.player.point-=1;
-      widget.player.stack.push(widget.player.point);
-      increasePower();
-      decreaseSteps();
-      changeColor(widget.player.point);
-      changeTurn();
-    });
-  }
-
-  void right(){
-    print("Insite UP");
-    if([11,23,35,47,59,71,83,95,107,119,131,143].contains(widget.player.point)) return;
-    if(GameState.turn!=widget.player.playerNo || widget.player.steps==0 ) return;
-
-    setState(() {
-      print("Inside UP setState");
-      widget.player.point+=1;
-      widget.player.stack.push(widget.player.point);
-      increasePower();
-      decreaseSteps();
-      changeColor(widget.player.point);
-      changeTurn();
-    });
-  }
-
-
-
-  void increaseSteps(){
-    print("Player "+widget.player.playerNo.toString()+" "+widget.player.stack.getValues());
-    print("Inside Increase Steps");
-    print("P No, P turn , P Step "+ widget.player.playerNo.toString() +" "+GameState.turn.toString() +" "+ widget.player.steps.toString());
-    if(widget.player.playerNo==GameState.turn && widget.player.steps==0){
-      int x=Random().nextInt(5)+1;
-      print("Step Increased "+x.toString());
-      if(widget.player.playerNo==1){
+  void increaseSteps() {
+    print("Increase step(plus) is pressed");
+    if (widget.player.playerNo == GameState.turn && widget.player.steps == 0) {
+      int x = Random().nextInt(5) + 1;
+      if (widget.player.playerNo == 1) {
         stepKey1.currentState?.increaseSteps(x);
-      }else{
+      } else {
         stepKey2.currentState?.increaseSteps(x);
       }
+      print("For player " + widget.player.playerNo.toString() + " steps increased " + x.toString());
     }
+
   }
 
-  void decreaseSteps(){
-    if(widget.player.steps<=0) return;
-    if(widget.player.playerNo==1){
-      stepKey1.currentState?.decreaseSteps();
-    }else{
-      stepKey2.currentState?.decreaseSteps();
-    }
+  void up() {
+    print("Button up is pressed");
+    gridBuilderKey.currentState?.movePlayer(Direction.up, widget.player.playerNo);
+  }
+
+  void down() {
+    gridBuilderKey.currentState?.movePlayer(Direction.down, widget.player.playerNo);
+  }
+
+  void left() {
+    gridBuilderKey.currentState?.movePlayer(Direction.left, widget.player.playerNo);
+  }
+
+  void right() {
+    gridBuilderKey.currentState?.movePlayer(Direction.right , widget.player.playerNo);
   }
 
   @override
@@ -141,67 +78,129 @@ class _ButtonsState extends State<Buttons> {
     return GridView.count(
       padding: EdgeInsets.zero,
       crossAxisCount: 3,
-     // mainAxisSpacing: 10,
-     // crossAxisSpacing: 10,
 
+      // mainAxisSpacing: 10,
+      // crossAxisSpacing: 10,
       children: [
+        //1
+        Container(color: Colors.transparent),
 
-        GestureDetector(
-          onTap: () {},
-          child: Container(color: Colors.black,),
-        ),
-        GestureDetector(
-          onTap: () {  //UP
-            print(widget.player.playerNo.toString() + " "+ " U P ");
-            up();
-          },
+        //2 UP
+        ElevatedButton(
+            onPressed: () {
+              up();
+            },
+            style: ElevatedButton.styleFrom(
+              shape: const CircleBorder(),
+              padding: EdgeInsets.zero,
+              elevation: 4,
+            ),
+              child:Transform.rotate(
+                angle: -3.14159/2,
+                child: CircleAvatar(
+                radius: 24,
+                backgroundImage: AssetImage(
+                    'assets/images/arrow.png',
+                  ),
+              ),
+              ),
+         ),
 
-         child: Container(
-           child: FittedBox(
-            fit: BoxFit.fitWidth, child: Icon(Icons.arrow_drop_up_outlined,),) ,),),
-        GestureDetector(
-          onTap: () {},
-          child: Container(color: Colors.black,),
-        ),
-        GestureDetector(
-          onTap: () {
+        //3
+        Container(color: Colors.transparent),
+
+        //4 Left
+        ElevatedButton(
+          onPressed: () {
             left();
           },
-          child: Container(child:FittedBox(
-    fit: BoxFit.fitWidth, child: Icon(Icons.arrow_left_outlined)),
-        ),),
-        GestureDetector(
-          onTap: () {
+          style: ElevatedButton.styleFrom(
+            shape: const CircleBorder(),
+            padding: EdgeInsets.zero,
+            elevation: 4,
+          ),
+          child:Transform.rotate(
+            angle: -3.14159,
+            child: CircleAvatar(
+              radius: 24,
+              backgroundImage: AssetImage(
+                'assets/images/arrow.png',
+              ),
+            ),
+          ),
+        ),
+
+        //5 IncreaseSteps
+        ElevatedButton(
+          onPressed: () {
+            print("Button plus is pressed");
             increaseSteps();
           },
-          child: Container(child:FittedBox(
-    fit: BoxFit.fitWidth, child: Icon(Icons.add_circle_outline_outlined)),
-        ),),
-        GestureDetector(
-          onTap: () {
+          style: ElevatedButton.styleFrom(
+            shape: const CircleBorder(),
+            padding: EdgeInsets.zero,
+            elevation: 4,
+          ),
+          child:Transform.rotate(
+            angle:0,
+            child: CircleAvatar(
+              radius: 24,
+              backgroundImage: AssetImage(
+                'assets/images/add.png',
+              ),
+            ),
+          ),
+        ),
+
+        //6 Right
+        ElevatedButton(
+          onPressed: () {
             right();
           },
-          child: Container(child:FittedBox(
-    fit: BoxFit.fitWidth, child: Icon(Icons.arrow_right_outlined)),
-        ),),
-        GestureDetector(
-          onTap: () {},
-          child: Container(color: Colors.black,),
+          style: ElevatedButton.styleFrom(
+            shape: const CircleBorder(),
+            padding: EdgeInsets.zero,
+            elevation: 4,
+          ),
+          child:Transform.rotate(
+            angle: 0,
+            child: CircleAvatar(
+              radius: 24,
+              backgroundImage: AssetImage(
+                'assets/images/arrow.png',
+              ),
+            ),
+          ),
         ),
-        GestureDetector(
-          onTap: () {
+
+        //7
+        Container(color: Colors.transparent),
+
+        //8 Down
+        ElevatedButton(
+          onPressed: () {
             down();
           },
-          child: Container(child:FittedBox(
-    fit: BoxFit.fitWidth, child: Icon(Icons.arrow_drop_down_outlined)),
-        ),),
-        GestureDetector(
-          onTap: () {},
-          child: Container(color: Colors.black,),
+          style: ElevatedButton.styleFrom(
+            shape: const CircleBorder(),
+            padding: EdgeInsets.zero,
+            elevation: 4,
+          ),
+          child:Transform.rotate(
+            angle: 3.14159/2,
+            child: CircleAvatar(
+              radius: 24,
+              backgroundImage: AssetImage(
+                'assets/images/arrow.png',
+              ),
+            ),
+          ),
         ),
 
-      ],
+        //9
+        Container(color: Colors.transparent),
 
+      ],
     );
   }
 }

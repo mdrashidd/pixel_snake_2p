@@ -1,30 +1,128 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:pixel_snack_2p/main.dart';
+import 'package:pixel_snake_2p/states/player.dart';
+import 'package:pixel_snake_2p/widgets/buttons.dart';
+import 'package:pixel_snake_2p/widgets/grid_builder.dart';
+import 'package:flutter/material.dart' hide Stack;
+import 'package:pixel_snake_2p/states/stack.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Player createPlayer(int no) {
+    final stack = Stack<int>();
+    if(no==1){
+    stack.push(11);
+    }else{
+      stack.push(132);
+    }
+    // initial position
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    return Player(
+      playerNo: no,
+      point: 13,
+      steps: 2,
+      powers: 1,
+      stack: stack,
+    );
+  }
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+
+  testWidgets('Player moves UP and steps decrease', (tester) async {
+    final player1 = createPlayer(1);
+    final player2 = createPlayer(2);
+
+    GameState.turn = 1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GridBuilder(
+          player1: player1,
+          player2: player2, changeBackGroundColor: () {  },
+        ),
+      ),
+    );
+
+    final state =
+    tester.state<GridBuilderState>(find.byType(GridBuilder));
+
+    state.movePlayer(Direction.up, 1);
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(player1.point, 1); // 13 - 12
+    expect(player1.steps, 1);
+  });
+
+  testWidgets('Stack updates after move', (tester) async {
+    final player1 = createPlayer(1);
+    final player2 = createPlayer(2);
+
+    GameState.turn = 1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GridBuilder(
+          player1: player1,
+          player2: player2, changeBackGroundColor: () {  },
+        ),
+      ),
+    );
+
+    final state =
+    tester.state<GridBuilderState>(find.byType(GridBuilder));
+
+    state.movePlayer(Direction.right, 1);
+    await tester.pump();
+
+    expect(player1.stack.isEmpty, false);
+    expect(player1.stack.pop(), player1.point);
+  });
+
+  testWidgets('Turn switches only when steps reach zero', (tester) async {
+    final player1 = createPlayer(1);
+    final player2 = createPlayer(2);
+
+    player1.steps = 1;
+    GameState.turn = 1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GridBuilder(
+          player1: player1,
+          player2: player2, changeBackGroundColor: () {  },
+        ),
+      ),
+    );
+
+    final state =
+    tester.state<GridBuilderState>(find.byType(GridBuilder));
+
+    state.movePlayer(Direction.up, 1);
+    await tester.pump();
+
+    expect(player1.steps, 0);
+    expect(GameState.turn, 2);
+  });
+
+  testWidgets('Move ignored if not player turn', (tester) async {
+    final player1 = createPlayer(1);
+    final player2 = createPlayer(2);
+
+    GameState.turn = 2;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GridBuilder(
+          player1: player1,
+          player2: player2, changeBackGroundColor: () {  },
+        ),
+      ),
+    );
+
+    final state =
+    tester.state<GridBuilderState>(find.byType(GridBuilder));
+
+    state.movePlayer(Direction.up, 1);
+    await tester.pump();
+
+    expect(player1.point, 13);
+    expect(player1.steps, 2);
   });
 }
