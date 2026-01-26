@@ -13,6 +13,19 @@ and strategically capture grid tiles. The goal is not just survival—but outsma
 This project focuses heavily on game logic, state management, grid manipulation,
 and performance optimization using Flutter.
 </p>
+<h2>📥 Download the App</h2>
+<p>
+Get the latest release of <strong>Pixel Snake 2P</strong> here:
+</p>
+<p>
+<a href="https://github.com/your-username/your-repo/releases/download/v1.0.0/app-release.apk" 
+   download 
+   style="padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
+   Download APK
+</a>
+</p>
+<p>Make sure to allow installation from unknown sources on your Android device to install the APK.</p>
+
 
 <h2>✨ Key Features</h2>
 <ul>
