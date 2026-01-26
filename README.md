@@ -1,16 +1,147 @@
-# pixel_snack_2p
+<!DOCTYPE html>
+<html lang="en">
+<body>
 
-A new Flutter project.
+<h1>🐍 Pixel Snake 2P</h1>
+<p><strong>A Turn-Based Strategic Snake Battle Game built with Flutter</strong></p>
+<h2>🎮 About the Project</h2>
+<p>
+Pixel Snake 2P is a two-player turn-based strategy game inspired by the classic Snake game,
+but with a competitive twist.
+Instead of continuous movement, players take turns, roll for steps, collect power-ups,
+and strategically capture grid tiles. The goal is not just survival—but outsmarting your opponent.
+This project focuses heavily on game logic, state management, grid manipulation,
+and performance optimization using Flutter.
+</p>
 
-## Getting Started
+<h2>✨ Key Features</h2>
+<ul>
+  <li><strong>🎯 Turn-Based Gameplay</strong><br>Players alternate turns with dynamically generated steps.</li>
+  <li><strong>🧠 Strategic Movement</strong><br>Each move affects the grid, player stack, and opponent territory.</li>
+  <li><strong>⚡ Power System</strong><br>Collect power tiles to gain advantages and escape deadly situations.</li>
+  <li><strong>🟥🟦 Territory Coloring System</strong><br>Grid tiles change color based on player movement and battles.</li>
+  <li><strong>🐍 Smart Snake Collision Handling</strong><br>Self-bite and opponent-bite logic handled without breaking gameplay.</li>
+  <li><strong>🏆 Win Condition Detection</strong><br>Automatic win detection with restart and navigation options.</li>
+  <li><strong>🎨 Dynamic UI Feedback</strong><br>Background color changes instantly based on whose turn it is.</li>
+</ul>
 
-This project is a starting point for a Flutter application.
+<h2>🧩 Game Mechanics Overview</h2>
+<h3>🔄 Turn System</h3>
+<ul>
+  <li>Only the active player can move.</li>
+  <li>Turns automatically switch when steps reach zero.</li>
+  <li>UI updates immediately on turn change.</li>
+</ul>
+<h3>🧱 Grid System</h3>
+<ul>
+  <li>12 × 12 grid (144 tiles)</li>
+  <li>Each tile tracks:
+    <ul>
+      <li>Owner</li>
+      <li>Color</li>
+      <li>Power status</li>
+    </ul>
+  </li>
+</ul>
 
-A few resources to get you started if this is your first Flutter project:
+<h3>🐍 Stack-Based Snake Logic</h3>
+<ul>
+  <li>Each player maintains a stack of visited tiles.</li>
+  <li>Collisions trigger stack trimming instead of game freeze.</li>
+  <li>Power determines how much damage a player can absorb.</li>
+</ul>
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+<h3>⚡ Power Tiles</h3>
+<ul>
+  <li>Randomly generated on the grid.</li>
+  <li>Increase player power when collected.</li>
+  <li>Power affects collision outcomes.</li>
+</ul>
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<h2>🛠 Tech Stack</h2>
+<ul>
+  <li><strong>Framework:</strong> Flutter</li>
+  <li><strong>Language:</strong> Dart</li>
+  <li><strong>State Management:</strong> Stateful Widgets + GlobalKeys</li>
+  <li><strong>Architecture:</strong> Widget-driven game logic</li>
+</ul>
+
+<h2>📂 Project Structure</h2>
+<pre>
+lib/
+├── pages/
+│   ├── home_page.dart
+│   ├── setting_page.dart
+│   └── splash_page.dart
+├── states/
+│   ├── player.dart
+│   └── stack.dart
+├── theme/
+│   ├── colors.dart
+│   ├── fonts.dart
+│   └── textStyle.dart
+├── widgets/
+│   ├── grid_builder.dart
+│   ├── buttons.dart
+│   ├── power.dart
+│   ├── steps.dart
+│   └── field.dart
+├── keys.dart
+└── main.dart
+</pre>
+
+<h2>🚀 How to Run the Project</h2>
+
+<h3>Prerequisites</h3>
+<ul>
+  <li>Flutter SDK installed</li>
+  <li>Android Emulator or Physical Device</li>
+</ul>
+
+<h3>Steps</h3>
+<pre>
+flutter pub get
+flutter run
+</pre>
+
+<h3>Build Release APK</h3>
+<pre>
+flutter clean
+flutter build apk --release
+</pre>
+
+<h2>📸 Screenshots</h2>
+<p><img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/972b335e-7db2-4fbf-a857-5e6425ecb4cd" />
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/4d41ac34-887f-49e6-a22f-35a63209cb46" />
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/7829d735-4a0d-476f-b9e0-a6dacddc2a5c" />
+
+
+</p>
+
+<h2>🎓 What I Learned</h2>
+<ul>
+  <li>Managing complex game state in Flutter</li>
+  <li>Avoiding UI freezes caused by heavy setState logic</li>
+  <li>Stack-based movement and collision handling</li>
+  <li>Optimizing grid updates for smooth gameplay</li>
+</ul>
+
+<h2>🔮 Future Improvements</h2>
+<ul>
+  <li>🔊 Sound effects and animations</li>
+  <li>🤖 Single-player mode with AI</li>
+  <li>🌐 Online multiplayer</li>
+  <li>🎨 Theme customization</li>
+  <li>📊 Match statistics</li>
+</ul>
+
+<h2>👨‍💻 Author</h2>
+<p>
+<strong>Mohammad Rashid</strong><br>
+Flutter Developer | Problem Solver | Student 
+</p>
+
+<p><em>“Games are just algorithms with personality.”</em></p>
+
+</body>
+</html>
