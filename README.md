@@ -18,13 +18,14 @@ and performance optimization using Flutter.
 Get the latest release of <strong>Pixel Snake 2P</strong> here:
 </p>
 <p>
-<a href="https://github.com/your-username/your-repo/releases/download/v1.0.0/app-release.apk" 
-   download 
+<a href="https://github.com/mdrashidd/pixel_snake_2p/releases/download/v1.0.0/app-release.apk" 
+   target="_blank" 
    style="padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
    Download APK
 </a>
 </p>
 <p>Make sure to allow installation from unknown sources on your Android device to install the APK.</p>
+
 
 
 <h2>✨ Key Features</h2>
